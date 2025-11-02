@@ -1,0 +1,46 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /vidsonet
+
+spring:
+  datasource:
+    url: ${DBMS_CONNECTION:jdbc:mysql://localhost:3306/vidsonet}
+    driverClassName: "com.mysql.cj.jdbc.Driver"
+    username: root
+    password: 123456
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 10000MB
+      max-request-size: 10000MB
+paypal:
+  client-id: 
+  client-secret: 
+  mode: sandbox # sandbox hoặc live
+  success-url: ${app.frontend-url}/membership/success
+  cancel-url: ${app.frontend-url}/membership/cancel
+app:
+  frontend-url: http://localhost:3000
+  jwt:
+    secret: "YYzrYVGsu1A65dvMxYP1W+d2LcC7fAFTLoa+5kT9rj5dDNL77BPUyEsMKbGNN2G7"
+    expiration: 604800000 #ms
+    refresh-expiration: 2592000000 #ms
+  file:
+    upload-dir: ./uploads
+
+ai:
+  openai:
+    api-key: ${GEMINI_API_KEY}
+    chat:
+      base-url: https://generativelanguage.googleapis.com
+      completions-path: /v1beta/openai/chat/completions
+      options:
+        model: gemini-2.0-flashv
